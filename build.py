@@ -3,7 +3,7 @@
 
 Inputs : site.json, home.html, shared/header.html, shared/footer.html,
          <module>/module.json + <module>/content.html (any depth)
-Outputs: index.html, <module>/index.html (live modules only), sitemap.xml, robots.txt,
+Outputs: index.html (copy of landing.html), index-oct26.html (the previous home, noindex), <module>/index.html (live modules only), sitemap.xml, robots.txt,
          llms.txt, and the precache list + cache name inside sw.js.
 A module with "live": false gets no page and no sitemap entry.
 """
@@ -197,7 +197,7 @@ def home_page(modules):
 
 def write_service_worker(live):
     """Precache the shared files, root assets, emoji and live pages; name the cache after their content."""
-    files = ['./', 'index.html', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png']
+    files = ['./', 'index.html', 'index-oct26.html', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png']
     # Dead weight stays out of the precache: emoji.json and emoji-defs.svg
     # are build-time inputs only, folder-icons.svg is unused since the
     # Fluent emoji switch, and the emoji-color tiles are replaced by system
@@ -224,7 +224,11 @@ for m in modules:
         open(out, 'w').write(module_page(m, modules))
     elif os.path.exists(out):
         os.remove(out)  # greyed out = no page
-open('index.html', 'w').write(home_page(modules))
+# The landing page is hand-written (landing.html). The previous home moved to index-oct26.html and stays out of search.
+open('index.html', 'w').write(open('landing.html').read())
+open('index-oct26.html', 'w').write(home_page(modules)
+    .replace('<link rel="canonical" href="' + base + '/">', '<meta name="robots" content="noindex"><link rel="canonical" href="' + base + '/index-oct26.html">')
+    .replace('<meta property="og:url" content="' + base + '/">', '<meta property="og:url" content="' + base + '/index-oct26.html">'))
 
 urls = [(base + '/', site['home_updated'], 'weekly')] + [(m['url'], m['updated'], m.get('changefreq', 'monthly')) for m in live]
 open('sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
