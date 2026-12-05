@@ -67,7 +67,7 @@
 - [TV](https://schoolofadults.com/tech/tv/): TV: guides and useful links from School of Adults.
 - [Bus](https://schoolofadults.com/travel/bus/): One place to book a bus.
 - [Cab](https://schoolofadults.com/travel/cab/): Book in the provider's app. Use this page for the checks before you get in.
-- [Flight](https://schoolofadults.com/travel/flight/): Flight: save your booking PNR or flight number, see your flight ticket, and open live flight status.
+- [Flight](https://schoolofadults.com/travel/flight/): Flight: add your flight by hand, see your ticket, and open live flight status, check-in and manage booking.
 - [Holidays](https://schoolofadults.com/travel/holidays/): Enter the days you are off. Breaks and leave days that join two breaks are worked out from your entries.
 - [Itinerary](https://schoolofadults.com/travel/itinerary/): Planning destinations. The plan still needs your judgment.
 - [Travel](https://schoolofadults.com/travel/): For getting out there.
