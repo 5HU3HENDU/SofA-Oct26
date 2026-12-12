@@ -10,7 +10,7 @@
 <meta name="Description" content="School of Adults: WhatsApp communities for every field">
 
 
-<style>#nav{margin:0;padding:0}p{text-align:left;font-size:1.1em}a{text-decoration:none}details{margin:1em 0}summary{-webkit-tap-highlight-color:transparent;outline:0}summary:focus{outline:0}summary{cursor:pointer;font-weight:600;font-size:1.1em}details p{margin:.6em 0}#share{position:fixed;right:16px;bottom:16px;width:48px;height:48px;border-radius:50%;border:0;padding:0;background:#0b6cf0;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25)}#share{-webkit-tap-highlight-color:transparent;outline:0}#share:focus,#share:active{outline:0;background:#0b6cf0}#share svg{width:22px;height:22px}.note{border:2px solid #41403e;border-radius:255px 15px 225px 15px/15px 225px 15px 255px;padding:.6em 1em;background:#fffef8;max-width:34em}.row-scroll{overflow:hidden;margin:.3em 0 .8em;padding:4px 0 6px 18px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent);mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent)}
+<style>#nav{margin:0;padding:0}p{text-align:left;font-size:1.1em}a{text-decoration:none}details{margin:1em 0}summary{-webkit-tap-highlight-color:transparent;outline:0}summary:focus{outline:0}summary{cursor:pointer;font-weight:600;font-size:1.1em}details p{margin:.6em 0}#share{position:fixed;right:16px;bottom:16px;width:48px;height:48px;border-radius:50%;border:0;padding:0;background:#0b6cf0;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25)}#share{-webkit-tap-highlight-color:transparent;outline:0}#share:focus,#share:active{outline:0;background:#0b6cf0}#share svg{width:22px;height:22px}.row-scroll{overflow:hidden;margin:.3em 0 .8em;padding:4px 0 6px 18px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent);mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent)}
 .row-track{display:flex;width:max-content;animation:row-marquee var(--row-dur,40s) linear infinite}
 .row-scroll:hover .row-track,.row-scroll:focus-within .row-track,.row-scroll.row-paused .row-track{animation-play-state:paused}
 @keyframes row-marquee{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
@@ -18,10 +18,6 @@
 .row-list li{position:relative;margin:0;white-space:nowrap;font-size:1.1em;line-height:1.45;padding-right:1.6em}
 .row-list li::after{content:"\2022";position:absolute;right:.6em;top:0;opacity:.45}
 .thesis-heading{font-weight:600;margin:1em 0 .1em}
-.note-clip{display:block;overflow:hidden;padding-left:12px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10px,#000 calc(100% - 10px),transparent);mask-image:linear-gradient(90deg,transparent,#000 10px,#000 calc(100% - 10px),transparent)}
-.note .row-track{display:flex;width:max-content;animation:row-marquee var(--row-dur,40s) linear infinite}
-.note:hover .row-track,.note:focus-within .row-track,.note.row-paused .row-track{animation-play-state:paused}
-.note-line{white-space:nowrap;padding-right:2.6em}
 @media (prefers-reduced-motion: reduce){
 .row-scroll{overflow:visible;-webkit-mask-image:none;mask-image:none}
 .row-track{display:block;width:auto;animation:none}
@@ -29,9 +25,6 @@
 .row-list li{white-space:normal;padding-right:0}
 .row-list li::after{content:none}
 .row-list[aria-hidden="true"]{display:none}
-.note-clip{-webkit-mask-image:none;mask-image:none}
-.note-line{white-space:normal;padding-right:0}
-.note-line[aria-hidden="true"]{display:none}
 }
 </style>
 
@@ -99,8 +92,8 @@ Communities, on WhatsApp.
 <a href="https://chat.whatsapp.com/HJ1IMBBzBvYB8MaKBOjrTg">School of Supply Chain</a>
 </li>
 </ul>
-<p class="note" data-row>
-<span class="note-clip"><span class="row-track"><span class="note-line"><strong>Note:</strong> Only one community is allowed per person, to keep things structured and noiseless.</span><span class="note-line" aria-hidden="true"><strong>Note:</strong> Only one community is allowed per person, to keep things structured and noiseless.</span></span></span>
+<p class="note">
+<strong>Note:</strong> Only one community is allowed per person, to keep things structured and noiseless.
 </p>
 <hr>
 <p>
@@ -116,7 +109,7 @@ else{prompt('Copy this link',d.url);}
 });
 
 document.querySelectorAll('[data-row]').forEach(function(row){
-var first=row.querySelector('.row-list,.note-line');
+var first=row.querySelector('.row-list');
 if(first){var w=first.getBoundingClientRect().width;row.style.setProperty('--row-dur',Math.max(18,Math.round(w/45))+'s');}
 row.addEventListener('click',function(){row.classList.toggle('row-paused');});
 });
