@@ -10,7 +10,29 @@
 <meta name="Description" content="School of Adults: WhatsApp communities for every field">
 
 
-<style>#nav{margin:0;padding:0}p{text-align:left;font-size:1.1em}a{text-decoration:none}details{margin:1em 0}summary{-webkit-tap-highlight-color:transparent;outline:0}summary:focus{outline:0}summary{cursor:pointer;font-weight:600;font-size:1.1em}details p{margin:.6em 0}#share{position:fixed;right:16px;bottom:16px;width:48px;height:48px;border-radius:50%;border:0;padding:0;background:#0b6cf0;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25)}#share{-webkit-tap-highlight-color:transparent;outline:0}#share:focus,#share:active{outline:0;background:#0b6cf0}#share svg{width:22px;height:22px}.note{border:2px solid #41403e;border-radius:255px 15px 225px 15px/15px 225px 15px 255px;padding:.6em 1em;background:#fffef8;max-width:34em}</style>
+<style>#nav{margin:0;padding:0}p{text-align:left;font-size:1.1em}a{text-decoration:none}details{margin:1em 0}summary{-webkit-tap-highlight-color:transparent;outline:0}summary:focus{outline:0}summary{cursor:pointer;font-weight:600;font-size:1.1em}details p{margin:.6em 0}#share{position:fixed;right:16px;bottom:16px;width:48px;height:48px;border-radius:50%;border:0;padding:0;background:#0b6cf0;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25)}#share{-webkit-tap-highlight-color:transparent;outline:0}#share:focus,#share:active{outline:0;background:#0b6cf0}#share svg{width:22px;height:22px}.note{border:2px solid #41403e;border-radius:255px 15px 225px 15px/15px 225px 15px 255px;padding:.6em 1em;background:#fffef8;max-width:34em}.row-scroll{overflow:hidden;margin:.3em 0 .8em;padding:4px 0 6px 18px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent);mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent)}
+.row-track{display:flex;width:max-content;animation:row-marquee var(--row-dur,40s) linear infinite}
+.row-scroll:hover .row-track,.row-scroll:focus-within .row-track,.row-scroll.row-paused .row-track{animation-play-state:paused}
+@keyframes row-marquee{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+.row-list{display:flex;flex:0 0 auto;align-items:baseline;margin:0;padding:0;list-style:none}
+.row-list li{position:relative;margin:0;white-space:nowrap;font-size:1.1em;line-height:1.45;padding-right:1.6em}
+.row-list li::after{content:"\2022";position:absolute;right:.6em;top:0;opacity:.45}
+.note-clip{display:block;overflow:hidden;padding-left:12px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10px,#000 calc(100% - 10px),transparent);mask-image:linear-gradient(90deg,transparent,#000 10px,#000 calc(100% - 10px),transparent)}
+.note .row-track{display:flex;width:max-content;animation:row-marquee var(--row-dur,40s) linear infinite}
+.note:hover .row-track,.note:focus-within .row-track,.note.row-paused .row-track{animation-play-state:paused}
+.note-line{white-space:nowrap;padding-right:2.6em}
+@media (prefers-reduced-motion: reduce){
+.row-scroll{overflow:visible;-webkit-mask-image:none;mask-image:none}
+.row-track{display:block;width:auto;animation:none}
+.row-list{display:block;list-style:disc;padding-left:1.4em}
+.row-list li{white-space:normal;padding-right:0}
+.row-list li::after{content:none}
+.row-list[aria-hidden="true"]{display:none}
+.note-clip{-webkit-mask-image:none;mask-image:none}
+.note-line{white-space:normal;padding-right:0}
+.note-line[aria-hidden="true"]{display:none}
+}
+</style>
 
 <link rel="canonical" href="https://schoolofadults.com/">
 
@@ -23,21 +45,10 @@ School of Adults
 <hr>
 <details>
 <summary>Our thesis</summary>
-<p>Professional communities for :-</p>
-<ul>
-<li>Networking</li>
-<li>Jobs</li>
-<li>Knowledge sharing</li>
-<li>Discussing industry trends</li>
-<li>People across India</li>
-</ul>
-<p>Community wide rules :-</p>
-<ul>
-<li>No Noise</li>
-<li>Quality Discussion</li>
-<li>Verified Profile</li>
-<li>No stickers, memes</li>
-</ul>
+<div class="row-scroll" data-row><div class="row-track">
+<ul class="row-list"><li>Networking</li><li>Jobs</li><li>Knowledge sharing</li><li>Discussing industry trends</li><li>People across India</li><li>No Noise</li><li>Quality Discussion</li><li>Verified Profile</li><li>No stickers, memes</li></ul>
+<ul class="row-list" aria-hidden="true"><li>Networking</li><li>Jobs</li><li>Knowledge sharing</li><li>Discussing industry trends</li><li>People across India</li><li>No Noise</li><li>Quality Discussion</li><li>Verified Profile</li><li>No stickers, memes</li></ul>
+</div></div>
 </details>
 <p>
 Communities, on WhatsApp.
@@ -89,8 +100,8 @@ Communities, on WhatsApp.
 <a href="https://chat.whatsapp.com/HJ1IMBBzBvYB8MaKBOjrTg">School of Supply Chain</a>
 </li>
 </ul>
-<p class="note">
-<strong>Note:</strong> Only one community is allowed per person, to keep things structured and noiseless.
+<p class="note" data-row>
+<span class="note-clip"><span class="row-track"><span class="note-line"><strong>Note:</strong> Only one community is allowed per person, to keep things structured and noiseless.</span><span class="note-line" aria-hidden="true"><strong>Note:</strong> Only one community is allowed per person, to keep things structured and noiseless.</span></span></span>
 </p>
 <hr>
 <p>
@@ -103,6 +114,12 @@ var d={title:'School of Adults',url:'https://schoolofadults.com/'};
 if(navigator.share){navigator.share({text:"School of Adults\nCommunities for every domain "+d.url}).catch(function(){});}
 else if(navigator.clipboard){navigator.clipboard.writeText(d.url).then(function(){alert('Link copied');});}
 else{prompt('Copy this link',d.url);}
+});
+
+document.querySelectorAll('[data-row]').forEach(function(row){
+var first=row.querySelector('.row-list,.note-line');
+if(first){var w=first.getBoundingClientRect().width;row.style.setProperty('--row-dur',Math.max(18,Math.round(w/45))+'s');}
+row.addEventListener('click',function(){row.classList.toggle('row-paused');});
 });
 </script>
 </body>
