@@ -64,6 +64,7 @@
   @keyframes ripple{0%{transform:translate(-50%,-50%) scale(0);opacity:.8}55%{opacity:.32}100%{transform:translate(-50%,-50%) scale(1);opacity:0}}
   #hint{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);font-size:12px;color:#8a7a5c;z-index:5;white-space:nowrap;opacity:0;transition:opacity 1s ease .8s}
   body.ready #hint{opacity:1}
+.tile .open-badge{position:absolute;top:4px;right:6px;font-size:11px;line-height:1;color:#b98f3e;font-weight:700}
 </style>
 </head>
 <body>
@@ -312,8 +313,9 @@ function layout(animate=true){
   pts.forEach(pt=>{
     const el=document.createElement('a');el.className='tile';el.dataset.key=pt.s;
     el.innerHTML=icon(pt.s)+`<span class="lb" style="white-space:normal;text-align:center;max-width:88px">${pt.s}</span>`;
-    el.href='https://schoolofadults.com/'+t.n.toLowerCase().replace(/ /g,'-')+'/'+pt.s.toLowerCase().replace(/ & /g,'-').replace(/ /g,'-')+'/';
-    el.target='_blank';el.rel='noopener';
+    if(pt.s==='Things to Carry'){el.href='/travel/things-to-carry/';el.innerHTML+='<span class="open-badge" aria-hidden="true">↗</span>';el.setAttribute('aria-label','Things to Carry — open module');}
+    else{el.href='https://schoolofadults.com/'+t.n.toLowerCase().replace(/ /g,'-')+'/'+pt.s.toLowerCase().replace(/ & /g,'-').replace(/ /g,'-')+'/';
+    el.target='_blank';el.rel='noopener';}
     el.style.left=pt.x+'px';el.style.top=pt.y+'px';stage.appendChild(el);
     requestAnimationFrame(()=>setTimeout(()=>el.classList.add('in'),animate?pt.delay:0));
     makeDraggable(el,t.n,pt.s,W,H,null);
